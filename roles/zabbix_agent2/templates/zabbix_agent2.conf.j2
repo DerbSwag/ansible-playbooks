@@ -1,0 +1,14 @@
+# Managed by Ansible - Do not edit manually
+LogFile={{ zabbix_agent_log_file }}
+LogFileSize={{ zabbix_agent_log_file_size }}
+
+Server={{ zabbix_server }}
+ListenPort={{ zabbix_agent_listen_port }}
+
+ServerActive={{ zabbix_server_active }}
+Hostname={{ zabbix_agent_hostname }}
+
+ControlSocket=\\.\pipe\agent.sock
+
+Include={{ zabbix_agent2_install_dir }}\zabbix_agent2.d\plugins.d\*.conf
+Include={{ zabbix_agent2_install_dir }}\zabbix_agent2.d\

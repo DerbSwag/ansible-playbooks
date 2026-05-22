@@ -1,0 +1,5 @@
+---
+- name: Deploy Zabbix Agent 2 on Windows Servers
+  hosts: windows_servers
+  roles:
+    - zabbix_agent2

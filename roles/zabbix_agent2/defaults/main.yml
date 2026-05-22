@@ -1,0 +1,19 @@
+---
+zabbix_agent2_version: "7.0.0"
+zabbix_agent2_msi_url: "https://cdn.zabbix.com/zabbix/binaries/stable/7.0/{{ zabbix_agent2_version }}/zabbix_agent2-{{ zabbix_agent2_version }}-windows-amd64-openssl.msi"
+zabbix_agent2_install_dir: 'C:\Program Files\Zabbix Agent 2'
+
+# Zabbix Server/Proxy - ใส่ IP จริงตอน deploy
+zabbix_server: "CHANGE_ME"
+zabbix_server_active: ""
+zabbix_agent_listen_port: 10050
+
+# Hostname - override per host ใน inventory
+zabbix_agent_hostname: "{{ inventory_hostname }}"
+
+# Logging
+zabbix_agent_log_file: '{{ zabbix_agent2_install_dir }}\zabbix_agent2.log'
+zabbix_agent_log_file_size: 1
+
+# Firewall
+zabbix_agent_open_firewall: true

@@ -1,0 +1,19 @@
+---
+all:
+  children:
+    windows_servers:
+      hosts:
+        # เพิ่ม host จริงตรงนี้
+        # file-server:
+        #   ansible_host: 192.168.x.x
+        #   zabbix_agent_hostname: FILE-SERVER
+        # app-server:
+        #   ansible_host: 192.168.x.x
+        #   zabbix_agent_hostname: APP-SERVER
+      vars:
+        ansible_connection: winrm
+        ansible_winrm_transport: ntlm
+        ansible_winrm_server_cert_validation: ignore
+        ansible_user: CHANGE_ME
+        ansible_password: CHANGE_ME
+        ansible_port: 5986
