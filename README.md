@@ -1,4 +1,4 @@
-﻿# 🤖 Ansible Playbooks — Hybrid Lab Automation
+# 🤖 Ansible Playbooks — Hybrid Lab Automation
 
 Ansible playbooks for automating server setup, app deployment, monitoring, and security hardening across Home Lab and Company Lab environments.
 
