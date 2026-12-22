@@ -17,9 +17,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install Ansible and yamllint
-        run: |
-          pip install ansible-core yamllint
-          ansible-galaxy collection install ansible.windows community.windows
+        run: pip install ansible yamllint
 
       - name: YAML lint
         run: |
