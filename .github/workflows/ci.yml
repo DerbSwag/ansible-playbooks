@@ -24,6 +24,8 @@ jobs:
           yamllint -d '{extends: relaxed, rules: {line-length: disable, truthy: disable}}' playbooks/ roles/
 
       - name: Ansible syntax check
+        env:
+          ANSIBLE_ROLES_PATH: roles
         run: |
           for pb in playbooks/*.yml; do
             echo "Checking $pb..."
