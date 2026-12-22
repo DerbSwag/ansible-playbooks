@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint-and-syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Ansible and yamllint
+        run: pip install ansible yamllint
+
+      - name: YAML lint
+        run: |
+          yamllint -d '{extends: relaxed, rules: {line-length: disable, truthy: disable}}' playbooks/ roles/
+
+      - name: Ansible syntax check
+        env:
+          ANSIBLE_ROLES_PATH: roles
+        run: |
+          for pb in playbooks/*.yml; do
+            echo "Checking $pb..."
+            ansible-playbook --syntax-check "$pb"
+          done
