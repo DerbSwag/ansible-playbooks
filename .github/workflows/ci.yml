@@ -20,7 +20,8 @@ jobs:
         run: pip install ansible-core yamllint
 
       - name: YAML lint
-        run: yamllint -d '{extends: relaxed, rules: {line-length: disable, truthy: disable}}' playbooks/ roles/
+        run: |
+          yamllint -d '{extends: relaxed, rules: {line-length: disable, truthy: disable}}' playbooks/ roles/
 
       - name: Ansible syntax check
         run: |
